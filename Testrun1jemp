@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Walimatulurus | Adam &amp; Hawa</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background-color: #e5e0d8;
+    color: #2c2520;
+    display: flex;
+    justify-content: center;
+    min-height: 100vh;
+  }
+  .app-container {
+    width: 100%;
+    max-width: 450px;
+    background-color: #faf8f5;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    position: relative;
+    padding-bottom: 80px;
+  }
+  /* SKRIN TAMAT TEMPOH (AUTO-EXPIRE 15 HARI) */
+  #expired-screen {
+    display: none;
+    position: fixed;
+    top: 0; left: 50%; transform: translateX(-50%);
+    width: 100%; max-width: 450px; height: 100vh;
+    background-color: #faf8f5;
+    z-index: 10000;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 30px;
+  }
+  /* SKRIN PEMBUKA */
+  #cover-screen {
+    position: fixed;
+    top: 0; left: 50%; transform: translateX(-50%);
+    width: 100%; max-width: 450px; height: 100vh;
+    background-color: #faf8f5;
+    z-index: 9999;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 30px;
+    transition: opacity 0.6s ease;
+  }
+  .cover-title { letter-spacing: 3px; font-size: 13px; text-transform: uppercase; color: #7c6248; margin-bottom: 15px; }
+  .couple-names { font-family: Georgia, serif; font-size: 46px; line-height: 1.1; color: #7c6248; margin-bottom: 15px; }
+  .btn-open {
+    margin-top: 30px; padding: 15px 35px;
+    background-color: #7c6248; color: #ffffff;
+    border: none; border-radius: 50px;
+    font-size: 15px; font-weight: bold; cursor: pointer;
+    box-shadow: 0 4px 15px rgba(124, 98, 72, 0.3);
+  }
+  /* KANDUNGAN KAD */
+  .section { padding: 40px 25px; text-align: center; border-bottom: 1px solid #e6dfd5; }
+  .title-serif { font-family: Georgia, serif; font-size: 28px; color: #7c6248; margin-bottom: 15px; }
+  .details-box { background: #ffffff; padding: 20px; border-radius: 15px; margin-top: 20px; box-shadow: 0 4px 15px rgba(0,0,0,0.04); }
+  .countdown-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 15px; }
+  .time-box { background: #7c6248; color: #ffffff; padding: 12px 5px; border-radius: 10px; }
+  .time-box span { display: block; font-size: 20px; font-weight: bold; }
+  .time-box small { font-size: 11px; }
+  .row { display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px dashed #ddd; font-size: 14px; text-align: left; }
+  .btn-group { display: flex; gap: 10px; margin-top: 15px; }
+  .btn-link { flex: 1; padding: 12px; border-radius: 10px; text-decoration: none; font-size: 13px; font-weight: bold; background: #fff; color: #7c6248; border: 1px solid #7c6248; text-align: center; }
+  .form-group { margin-bottom: 15px; text-align: left; }
+  .form-group label { display: block; font-size: 13px; font-weight: bold; margin-bottom: 5px; }
+  .form-group input, .form-group select, .form-group textarea { width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 8px; font-size: 14px; }
+  .btn-submit { width: 100%; padding: 14px; background: #7c6248; color: #fff; border: none; border-radius: 8px; font-weight: bold; cursor: pointer; }
+  .wish-card { background: #fff; padding: 12px; border-radius: 8px; margin-top: 10px; text-align: left; border-left: 4px solid #7c6248; }
+  .bottom-nav {
+    position: fixed; bottom: 0; left: 50%; transform: translateX(-50%);
+    width: 100%; max-width: 450px; background: #fff;
+    display: flex; justify-content: space-around; padding: 12px 0;
+    box-shadow: 0 -2px 10px rgba(0,0,0,0.08); z-index: 100;
+  }
+  .nav-item { text-decoration: none; color: #7c6248; font-size: 12px; font-weight: bold; }
+</style>
+</head>
+<body>
+
+<!-- SKRIN JIKA SUDAH LEPAS 15 HARI MAJLIS -->
+<div id="expired-screen">
+  <h2 class="title-serif">Pautan Tamat Tempoh</h2>
+  <p style="font-size: 14px; color: #6e635b; line-height: 1.6;">
+    Terima kasih atas doa dan ingatan anda. Majlis perkahwinan ini telah selesai dan kad jemputan digital ini telah ditutup secara automatik.
+  </p>
+</div>
+
+<!-- SKRIN PEMBUKA -->
+<div id="cover-screen">
+  <p class="cover-title">Walimatulurus</p>
+  <h1 class="couple-names">Adam<br>&amp;<br>Hawa</h1>
+  <p style="font-size: 14px; color: #6e635b;">Sabtu • 20 Disember 2026</p>
+  <button type="button" class="btn-open" onclick="document.getElementById('cover-screen').style.display='none'">✉️ Buka Kad</button>
+</div>
+
+<div class="app-container">
+  <div class="section" id="home">
+    <p style="font-size: 20px; color: #7c6248; margin-bottom: 10px;">بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيم</p>
+    <p style="font-size: 13px; color: #6e635b;">Assalamualaikum W.B.T &amp; Salam Sejahtera</p>
+    <p style="font-weight: bold; margin: 15px 0;">Hj. Ahmad Bin Abdullah<br>&amp;<br>Hjh. Aminah Binti Ali</p>
+    <p style="font-size: 13px; color: #6e635b;">Dengan penuh kesyukuran menjemput Dato'/Datin/Tuan/Puan/Encik/Cik ke majlis perkahwinan putera kami:</p>
+    <h2 class="title-serif" style="margin-top: 15px;">Muhammad Adam Bin Ahmad</h2>
+    <p style="font-size: 13px;">dengan pasangannya</p>
+    <h2 class="title-serif" style="margin-top: 10px;">Siti Hawa Binti Ismail</h2>
+
+    <div class="details-box">
+      <p style="font-weight: bold;">📅 Sabtu, 20 Disember 2026</p>
+      <p style="font-size: 13px; color: #6e635b; margin-bottom: 15px;">11:00 Pagi – 4:00 Petang</p>
+      <p style="font-weight: bold;">📍 Dewan Seri Melati</p>
+      <p style="font-size: 13px; color: #6e635b;">Jalan Utama, 89600 Papar, Sabah</p>
+    </div>
+  </div>
+
+  <div class="section">
+    <h2 class="title-serif">Menghitung Hari</h2>
+    <div class="countdown-grid">
+      <div class="time-box"><span id="days">00</span><small>Hari</small></div>
+      <div class="time-box"><span id="hours">00</span><small>Jam</small></div>
+      <div class="time-box"><span id="minutes">00</span><small>Minit</small></div>
+      <div class="time-box"><span id="seconds">00</span><small>Saat</small></div>
+    </div>
+  </div>
+
+  <div class="section" id="aturcara">
+    <h2 class="title-serif">Atur Cara Majlis</h2>
+    <div class="details-box">
+      <div class="row"><b>11:00 Pagi</b><span>Ketibaan Tetamu &amp; Jamuan</span></div>
+      <div class="row"><b>12:30 T/Hari</b><span>Ketibaan Pengantin &amp; Doa</span></div>
+      <div class="row"><b>1:30 Petang</b><span>Sesi Bergambar Keluarga</span></div>
+      <div class="row" style="border:none;"><b>4:00 Petang</b><span>Majlis Bersurai</span></div>
+    </div>
+  </div>
+
+  <div class="section" id="lokasi">
+    <h2 class="title-serif">Lokasi &amp; Hubungi</h2>
+    <div class="btn-group">
+      <a href="https://google.com" target="_blank" class="btn-link">🗺️ Google Maps</a>
+      <a href="https://waze.com" target="_blank" class="btn-link">🚗 Waze</a>
+    </div>
+    <div class="btn-group">
+      <a href="https://wa.me" target="_blank" class="btn-link">📞 Hj. Ahmad</a>
+      <a href="https://wa.me" target="_blank" class="btn-link">📞 Hjh. Aminah</a>
+    </div>
+  </div>
+
+  <div class="section" id="hadiah">
+    <h2 class="title-serif">Salam Kaut</h2>
+    <p style="font-size: 13px; color: #6e635b; margin-bottom: 15px;">
+      Imbas kod QR DuitNow / TNG eWallet di bawah untuk sumbangan ikhlas:
+    </p>
+    <div class="details-box" style="display: flex; flex-direction: column; align-items: center;">
+      <img src="qr-duitnow.jpg" alt="QR DuitNow" style="width: 210px; height: 210px; object-fit: contain; border-radius: 12px; border: 2px solid #e6dfd5; padding: 8px; background: #fff;">
+      <p style="font-weight: bold; margin-top: 15px; color: #7c6248;">DuitNow QR / TNG eWallet</p>
+      <p style="font-size: 13px; color: #6e635b; margin-top: 3px;">Muhammad Adam Bin Ahmad</p>
+      <a href="qr-duitnow.jpg" download="QR-Salam-Kaut.jpg" class="btn-link" style="margin-top: 15px; width: 100%; max-width: 210px;">
+        ⬇️ Simpan Gambar QR
+      </a>
+    </div>
+  </div>
+
+  <div class="section" id="rsvp" style="border:none;">
+    <h2 class="title-serif">RSVP &amp; Ucapan</h2>
+    <form id="rsvpForm" onsubmit="hantarRSVP(event)">
+      <div class="form-group">
+        <label>Nama Penuh</label>
+        <input type="text" id="guestName" required placeholder="Contoh: Ali Bin Abu">
+      </div>
+      <div class="form-group">
+        <label>Kehadiran</label>
+        <select id="attendance">
+          <option value="Hadir">Hadir</option>
+          <option value="Tidak Hadir">Tidak Hadir</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Jumlah Pax</label>
+        <input type="number" id="pax" min="1" max="10" value="1">
+      </div>
+      <div class="form-group">
+        <label>Ucapan</label>
+        <textarea id="wishText" rows="3" required placeholder="Selamat Pengantin Baru..."></textarea>
+      </div>
+      <button type="submit" class="btn-submit">Hantar RSVP &amp; Ucapan</button>
+    </form>
+
+    <div id="wishesList" style="margin-top: 20px;">
+      <div class="wish-card">
+        <b style="color:#7c6248; font-size:13px;">Sarah &amp; Keluarga</b>
+        <p style="font-size:13px; margin-top:4px;">Selamat pengantin baru Adam &amp; Hawa!</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="bottom-nav">
+  <a href="#home" class="nav-item">Utama</a>
+  <a href="#aturcara" class="nav-item">Atur Cara</a>
+  <a href="#lokasi" class="nav-item">Lokasi</a>
+  <a href="#hadiah" class="nav-item">Hadiah</a>
+  <a href="#rsvp" class="nav-item">RSVP</a>
+</div>
+
+<script>
+  // TETAPAN TARIKH MAJLIS (Tukar ikut tarikh pelanggan)
+  var weddingDate = new Date("Dec 20, 2026 11:00:00").getTime();
+  
