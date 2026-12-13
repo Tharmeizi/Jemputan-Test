@@ -3,64 +3,156 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Walimatulurus | Muhammad Rafie &amp; Halimah</title>
+<title>Walimatulurus | Adam &amp; Hawa</title>
+<meta property="og:title" content="Walimatulurus | Adam &amp; Hawa">
+<meta property="og:description" content="Sabtu, 20 Disember 2026 • Dewan Seri Melati, Papar. Klik untuk buka kad jemputan &amp; RSVP.">
 <style>
   *{box-sizing:border-box;margin:0;padding:0}
-  body{font-family:sans-serif;background:#e5e0d8;color:#2c2520;display:flex;justify-content:center;min-height:100vh}
-  .app{width:100%;max-width:450px;background:#faf8f5;padding-bottom:80px;position:relative}
-  #exp,#cov{position:fixed;top:0;left:50%;transform:translateX(-50%);width:100%;max-width:450px;height:100vh;background:#faf8f5;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:30px}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+    background:#dcd4c8;
+    color:#2c2520;
+    display:flex;
+    justify-content:center;
+    min-height:100vh;
+  }
+  /* LATAR BELAKANG MOTIF KAD KAHWIN */
+  .app{
+    width:100%;
+    max-width:450px;
+    background-color:#fdfbf7;
+    background-image:
+      radial-gradient(circle at top left, rgba(197,160,89,0.16) 0%, transparent 45%),
+      radial-gradient(circle at bottom right, rgba(197,160,89,0.16) 0%, transparent 45%),
+      url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://w3.org fill='none' fill-rule='evenodd'%3E%3Cg fill='%23b89b67' fill-opacity='0.07'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    box-shadow:0 15px 35px rgba(0,0,0,0.15);
+    padding-bottom:85px;
+    position:relative;
+    overflow-x:hidden;
+  }
+  /* BINGKAI EMAS DI SEKELILING KAD */
+  .card-frame{
+    margin:14px;
+    padding:30px 18px;
+    border:1.5px solid #c5a059;
+    outline:1px solid rgba(197,160,89,0.4);
+    outline-offset:-6px;
+    border-radius:16px;
+    background:rgba(255,255,255,0.78);
+    backdrop-filter:blur(3px);
+    text-align:center;
+    position:relative;
+    z-index:2;
+  }
+  /* SKRIN TAMAT TEMPOH & PEMBUKA */
+  #exp,#cov{
+    position:fixed;top:0;left:50%;transform:translateX(-50%);
+    width:100%;max-width:450px;height:100vh;
+    background-color:#fdfbf7;
+    background-image:radial-gradient(circle, rgba(255,255,255,0.95) 20%, rgba(235,224,205,0.95) 100%);
+    display:flex;flex-direction:column;justify-content:center;align-items:center;
+    text-align:center;padding:25px;
+    transition:transform 0.9s cubic-bezier(0.77,0,0.175,1), opacity 0.8s ease;
+  }
   #exp{display:none;z-index:10000}
   #cov{z-index:9999}
-  .bopen{margin-top:25px;padding:14px 35px;background:#7c6248;color:#fff;border:none;border-radius:50px;font-size:15px;font-weight:bold;cursor:pointer}
-  .sec{padding:35px 20px;text-align:center;border-bottom:1px solid #e6dfd5}
-  .serif{font-family:Georgia,serif;color:#7c6248}
-  .box{background:#fff;padding:20px;border-radius:15px;margin-top:15px;box-shadow:0 4px 12px rgba(0,0,0,0.05)}
+  #cov.opened{transform:translate(-50%,-100%);opacity:0;pointer-events:none}
+  .cov-box{
+    width:100%;height:100%;
+    border:2px solid #c5a059;
+    outline:1px solid rgba(197,160,89,0.5);
+    outline-offset:-8px;
+    border-radius:20px;
+    display:flex;flex-direction:column;justify-content:center;align-items:center;
+    padding:20px;
+    background:rgba(255,255,255,0.6);
+  }
+  .bopen{
+    margin-top:28px;padding:15px 38px;
+    background:linear-gradient(135deg,#8c6d3f,#b89352);
+    color:#fff;border:none;border-radius:50px;
+    font-size:15px;font-weight:bold;cursor:pointer;
+    box-shadow:0 6px 20px rgba(140,109,63,0.35);
+    animation:pulse 2s infinite;
+  }
+  @keyframes pulse{0%{transform:scale(1)}50%{transform:scale(1.05)}100%{transform:scale(1)}}
+  /* ANIMASI KELOPAK BUNGA JATUH */
+  .petal{
+    position:fixed;top:-20px;
+    width:12px;height:12px;
+    background:rgba(197,160,89,0.35);
+    border-radius:12px 0 12px 0;
+    pointer-events:none;z-index:50;
+    animation:fall linear infinite;
+  }
+  @keyframes fall{
+    0%{transform:translateY(0) rotate(0deg);opacity:0.8}
+    100%{transform:translateY(105vh) rotate(360deg);opacity:0}
+  }
+  .serif{font-family:Georgia,serif;color:#7c5e32}
+  .box{background:#fff;padding:18px;border-radius:14px;margin-top:15px;border:1px solid #eadec9;box-shadow:0 4px 12px rgba(0,0,0,0.03)}
   .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:15px}
-  .tbox{background:#7c6248;color:#fff;padding:10px 5px;border-radius:8px}
+  .tbox{background:linear-gradient(135deg,#8c6d3f,#a8864c);color:#fff;padding:10px 5px;border-radius:10px}
   .tbox span{display:block;font-size:20px;font-weight:bold}
-  .row{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px dashed #ddd;font-size:14px}
+  .row{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px dashed #e2d5be;font-size:14px;text-align:left}
   .btns{display:flex;gap:10px;margin-top:15px}
-  .blink{flex:1;padding:12px;border-radius:10px;text-decoration:none;font-size:13px;font-weight:bold;background:#fff;color:#7c6248;border:1px solid #7c6248}
+  .blink{flex:1;padding:12px;border-radius:10px;text-decoration:none;font-size:13px;font-weight:bold;background:#fff;color:#7c5e32;border:1px solid #c5a059}
   .fg{margin-bottom:12px;text-align:left}
-  .fg label{display:block;font-size:13px;font-weight:bold;margin-bottom:4px}
-  .fg input,.fg select,.fg textarea{width:100%;padding:10px;border:1px solid #ccc;border-radius:8px}
-  .bsub{width:100%;padding:14px;background:#7c6248;color:#fff;border:none;border-radius:8px;font-weight:bold;cursor:pointer}
-  .wcard{background:#fff;padding:12px;border-radius:8px;margin-top:10px;text-align:left;border-left:4px solid #7c6248}
-  .nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:450px;background:#fff;display:flex;justify-content:space-around;padding:12px 0;box-shadow:0 -2px 10px rgba(0,0,0,0.08);z-index:100}
-  .nav a{text-decoration:none;color:#7c6248;font-size:12px;font-weight:bold}
+  .fg label{display:block;font-size:13px;font-weight:bold;margin-bottom:4px;color:#5c4726}
+  .fg input,.fg select,.fg textarea{width:100%;padding:10px;border:1px solid #d8c8ae;border-radius:8px;background:#fff}
+  .bsub{width:100%;padding:14px;background:linear-gradient(135deg,#8c6d3f,#b89352);color:#fff;border:none;border-radius:8px;font-weight:bold;cursor:pointer}
+  .wcard{background:#fff;padding:12px;border-radius:8px;margin-top:10px;text-align:left;border-left:4px solid #c5a059;box-shadow:0 2px 6px rgba(0,0,0,0.04)}
+  .mbtn{
+    position:fixed;bottom:75px;right:calc(50% - 205px);
+    width:40px;height:40px;border-radius:50%;
+    background:#8c6d3f;color:#fff;border:2px solid #fff;
+    box-shadow:0 4px 10px rgba(0,0,0,0.2);cursor:pointer;z-index:101;font-size:16px;
+  }
+  @media(max-width:450px){.mbtn{right:18px}}
+  .nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:450px;background:#fff;display:flex;justify-content:space-around;padding:12px 0;box-shadow:0 -2px 10px rgba(0,0,0,0.08);z-index:100;border-top:1px solid #eadec9}
+  .nav a{text-decoration:none;color:#7c5e32;font-size:12px;font-weight:bold}
 </style>
 </head>
 <body>
 
+<!-- LAGU LATAR (Ganti link MP3 ikut pilihan pelanggan) -->
+<audio id="bgm" loop>
+  <source src="https://soundhelix.com" type="audio/mpeg">
+</audio>
+
 <div id="exp">
-  <h2 class="serif" style="font-size:28px;margin-bottom:10px">Pautan Tamat Tempoh</h2>
-  <p style="font-size:14px;color:#6e635b">Terima kasih atas ingatan anda. Majlis ini telah selesai dan jemputan telah ditutup secara automatik.</p>
+  <div class="cov-box">
+    <h2 class="serif" style="font-size:28px;margin-bottom:10px">Pautan Tamat Tempoh</h2>
+    <p style="font-size:14px;color:#6e635b">Terima kasih atas ingatan anda. Majlis ini telah selesai dan jemputan telah ditutup secara automatik.</p>
+  </div>
 </div>
 
 <div id="cov">
-  <p style="letter-spacing:3px;font-size:12px;color:#7c6248;margin-bottom:15px">WALIMATULURUS</p>
-  <h1 class="serif" style="font-size:46px;line-height:1.1">Muhammad Rafie<br>&amp;<br>Halimah</h1>
-  <p style="font-size:14px;color:#6e635b;margin-top:15px">Sabtu &bull; 32 Disember 2028</p>
-  <button type="button" class="bopen" onclick="document.getElementById('cov').style.display='none'">Buka Kad</button>
+  <div class="cov-box">
+    <p style="letter-spacing:4px;font-size:12px;color:#8c6d3f;margin-bottom:15px">WALIMATULURUS</p>
+    <h1 class="serif" style="font-size:48px;line-height:1.1">Adam<br><span style="font-size:28px;font-style:italic">&amp;</span><br>Hawa</h1>
+    <p style="font-size:14px;color:#6e635b;margin-top:18px">Sabtu &bull; 20 Disember 2026</p>
+    <button type="button" class="bopen" onclick="bukaKad()">Buka Kad</button>
+  </div>
 </div>
 
 <div class="app">
-  <div class="sec" id="home">
+  <div class="card-frame" id="home">
     <p class="serif" style="font-size:22px;margin-bottom:10px">Assalamualaikum W.B.T</p>
-    <p style="font-weight:bold;margin:12px 0">Hj. Ahmad Rafie Bin Abdullah Rafaie<br>&amp;<br>Hjh. Mas Aminah Binti Ali</p>
+    <p style="font-weight:bold;margin:12px 0">Hj. Ahmad Bin Abdullah<br>&amp;<br>Hjh. Aminah Binti Ali</p>
     <p style="font-size:13px;color:#6e635b">Dengan penuh kesyukuran menjemput Dato'/Datin/Tuan/Puan/Encik/Cik ke majlis perkahwinan putera kami:</p>
-    <h2 class="serif" style="font-size:26px;margin-top:15px">Muhammad Rafie Bin Ahmad Rafie</h2>
-    <p style="font-size:13px;margin:5px 0">dengan pasangannya</p>
-    <h2 class="serif" style="font-size:26px">Yung Halimah Binti Yung Ismail</h2>
+    <h2 class="serif" style="font-size:26px;margin-top:15px">Muhammad Adam Bin Ahmad</h2>
+    <p style="font-size:13px;margin:5px 0;font-style:italic">dengan pasangannya</p>
+    <h2 class="serif" style="font-size:26px">Siti Hawa Binti Ismail</h2>
     <div class="box">
-      <p style="font-weight:bold">Sabtu, 32 Disember 2028</p>
+      <p style="font-weight:bold;color:#7c5e32">Sabtu, 20 Disember 2026</p>
       <p style="font-size:13px;color:#6e635b;margin-bottom:12px">11:00 Pagi &ndash; 4:00 Petang</p>
-      <p style="font-weight:bold">Dewan Seri Melati</p>
+      <p style="font-weight:bold;color:#7c5e32">Dewan Seri Melati</p>
       <p style="font-size:13px;color:#6e635b">Jalan Utama, 89600 Papar, Sabah</p>
     </div>
   </div>
 
-  <div class="sec">
+  <div class="card-frame">
     <h2 class="serif" style="font-size:26px">Menghitung Hari</h2>
     <div class="grid">
       <div class="tbox"><span id="d">00</span><small>Hari</small></div>
@@ -70,7 +162,7 @@
     </div>
   </div>
 
-  <div class="sec" id="aturcara">
+  <div class="card-frame" id="aturcara">
     <h2 class="serif" style="font-size:26px">Atur Cara Majlis</h2>
     <div class="box">
       <div class="row"><b>11:00 Pagi</b><span>Ketibaan Tetamu &amp; Jamuan</span></div>
@@ -80,7 +172,7 @@
     </div>
   </div>
 
-  <div class="sec" id="lokasi">
+  <div class="card-frame" id="lokasi">
     <h2 class="serif" style="font-size:26px">Lokasi &amp; Hubungi</h2>
     <div class="btns">
       <a href="https://google.com" target="_blank" class="blink">Google Maps</a>
@@ -92,64 +184,18 @@
     </div>
   </div>
 
-  <div class="sec" id="hadiah">
+  <div class="card-frame" id="hadiah">
     <h2 class="serif" style="font-size:26px">Salam Kaut</h2>
     <p style="font-size:13px;color:#6e635b;margin-top:5px">Imbas QR DuitNow / TNG eWallet:</p>
     <div class="box">
-      <img src="qr-duitnow.jpg" alt="QR DuitNow" style="width:200px;height:200px;object-fit:contain;border:1px solid #ddd;border-radius:10px;padding:5px">
-      <p style="font-weight:bold;margin-top:10px;color:#7c6248">DuitNow QR / TNG eWallet</p>
+      <img src="qr-duitnow.jpg" alt="QR DuitNow" style="width:200px;height:200px;object-fit:contain;border:1px solid #eadec9;border-radius:10px;padding:5px">
+      <p style="font-weight:bold;margin-top:10px;color:#7c5e32">DuitNow QR / TNG eWallet</p>
       <p style="font-size:13px;color:#6e635b;margin-bottom:12px">Muhammad Adam Bin Ahmad</p>
       <a href="qr-duitnow.jpg" download="QR-Salam-Kaut.jpg" class="blink" style="display:inline-block;width:200px">Simpan Gambar QR</a>
     </div>
   </div>
 
-  <div class="sec" id="rsvp" style="border:none">
+  <div class="card-frame" id="rsvp">
     <h2 class="serif" style="font-size:26px;margin-bottom:15px">RSVP &amp; Ucapan</h2>
     <form id="f" onsubmit="hantar(event)">
       <div class="fg"><label>Nama Penuh</label><input type="text" id="n" required></div>
-      <div class="fg"><label>Kehadiran</label><select id="k"><option>Hadir</option><option>Tidak Hadir</option></select></div>
-      <div class="fg"><label>Jumlah Pax</label><input type="number" id="p" min="1" max="10" value="1"></div>
-      <div class="fg"><label>Ucapan</label><textarea id="u" rows="3" required></textarea></div>
-      <button type="submit" class="bsub">Hantar RSVP &amp; Ucapan</button>
-    </form>
-    <div id="list" style="margin-top:15px">
-      <div class="wcard"><b style="color:#7c6248;font-size:13px">Sarah &amp; Keluarga</b><p style="font-size:13px;margin-top:4px">Selamat pengantin baru Adam &amp; Hawa!</p></div>
-    </div>
-  </div>
-</div>
-
-<div class="nav">
-  <a href="#home">Utama</a>
-  <a href="#aturcara">Atur Cara</a>
-  <a href="#lokasi">Lokasi</a>
-  <a href="#hadiah">Hadiah</a>
-  <a href="#rsvp">RSVP</a>
-</div>
-
-<script>
-  var w = new Date("Dec 20, 2026 11:00:00").getTime();
-  if (Date.now() > w + 1296000000) {
-    document.getElementById('exp').style.display = 'flex';
-    document.getElementById('cov').style.display = 'none';
-  }
-  setInterval(function() {
-    var x = w - Date.now();
-    if (x > 0) {
-      document.getElementById("d").innerText = Math.floor(x / 86400000);
-      document.getElementById("h").innerText = Math.floor((x % 86400000) / 3600000);
-      document.getElementById("m").innerText = Math.floor((x % 3600000) / 60000);
-      document.getElementById("s").innerText = Math.floor((x % 60000) / 1000);
-    }
-  }, 1000);
-  function hantar(e) {
-    e.preventDefault();
-    var c = document.createElement('div');
-    c.className = 'wcard';
-    c.innerHTML = '<b style="color:#7c6248;font-size:13px">' + document.getElementById('n').value + '</b><p style="font-size:13px;margin-top:4px">' + document.getElementById('u').value + '</p>';
-    document.getElementById('list').prepend(c);
-    alert("Terima kasih! RSVP direkodkan.");
-    document.getElementById('f').reset();
-  }
-</script>
-</body>
-</html>
