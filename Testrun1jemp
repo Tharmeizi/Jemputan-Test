@@ -8,10 +8,10 @@
   *{box-sizing:border-box;margin:0;padding:0}
   body{font-family:sans-serif;background:#e5e0d8;color:#2c2520;display:flex;justify-content:center;min-height:100vh}
   .app{width:100%;max-width:450px;background:#faf8f5;padding-bottom:80px;position:relative}
-  #expired,#cover{position:fixed;top:0;left:50%;transform:translateX(-50%);width:100%;max-width:450px;height:100vh;background:#faf8f5;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:30px}
-  #expired{display:none;z-index:10000}
-  #cover{z-index:9999}
-  .btn-open{margin-top:25px;padding:14px 35px;background:#7c6248;color:#fff;border:none;border-radius:50px;font-size:15px;font-weight:bold;cursor:pointer}
+  #exp,#cov{position:fixed;top:0;left:50%;transform:translateX(-50%);width:100%;max-width:450px;height:100vh;background:#faf8f5;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:30px}
+  #exp{display:none;z-index:10000}
+  #cov{z-index:9999}
+  .bopen{margin-top:25px;padding:14px 35px;background:#7c6248;color:#fff;border:none;border-radius:50px;font-size:15px;font-weight:bold;cursor:pointer}
   .sec{padding:35px 20px;text-align:center;border-bottom:1px solid #e6dfd5}
   .serif{font-family:Georgia,serif;color:#7c6248}
   .box{background:#fff;padding:20px;border-radius:15px;margin-top:15px;box-shadow:0 4px 12px rgba(0,0,0,0.05)}
@@ -32,16 +32,16 @@
 </head>
 <body>
 
-<div id="expired">
+<div id="exp">
   <h2 class="serif" style="font-size:28px;margin-bottom:10px">Pautan Tamat Tempoh</h2>
   <p style="font-size:14px;color:#6e635b">Terima kasih atas ingatan anda. Majlis ini telah selesai dan jemputan telah ditutup secara automatik.</p>
 </div>
 
-<div id="cover">
+<div id="cov">
   <p style="letter-spacing:3px;font-size:12px;color:#7c6248;margin-bottom:15px">WALIMATULURUS</p>
   <h1 class="serif" style="font-size:46px;line-height:1.1">Adam<br>&amp;<br>Hawa</h1>
   <p style="font-size:14px;color:#6e635b;margin-top:15px">Sabtu &bull; 20 Disember 2026</p>
-  <button type="button" class="btn-open" onclick="document.getElementById('cover').style.display='none'">Buka Kad</button>
+  <button type="button" class="bopen" onclick="document.getElementById('cov').style.display='none'">Buka Kad</button>
 </div>
 
 <div class="app">
@@ -127,18 +127,18 @@
 </div>
 
 <script>
-  var wDate = new Date("Dec 20, 2026 11:00:00").getTime();
-  if (new Date().getTime() > wDate + 1296000000) {
-    document.getElementById('expired').style.display = 'flex';
-    document.getElementById('cover').style.display = 'none';
+  var w = new Date("Dec 20, 2026 11:00:00").getTime();
+  if (Date.now() > w + 1296000000) {
+    document.getElementById('exp').style.display = 'flex';
+    document.getElementById('cov').style.display = 'none';
   }
   setInterval(function() {
-    var diff = wDate - new Date().getTime();
-    if (diff > 0) {
-      document.getElementById("d").innerText = Math.floor(diff / 86400000);
-      document.getElementById("h").innerText = Math.floor((diff % 86400000) / 3600000);
-      document.getElementById("m").innerText = Math.floor((diff % 3600000) / 60000);
-      document.getElementById("s").innerText = Math.floor((diff % 60000) / 1000);
+    var x = w - Date.now();
+    if (x > 0) {
+      document.getElementById("d").innerText = Math.floor(x / 86400000);
+      document.getElementById("h").innerText = Math.floor((x % 86400000) / 3600000);
+      document.getElementById("m").innerText = Math.floor((x % 3600000) / 60000);
+      document.getElementById("s").innerText = Math.floor((x % 60000) / 1000);
     }
   }, 1000);
   function hantar(e) {
