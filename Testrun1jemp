@@ -22,7 +22,6 @@
     position: relative;
     padding-bottom: 80px;
   }
-  /* SKRIN TAMAT TEMPOH (AUTO-EXPIRE 15 HARI) */
   #expired-screen {
     display: none;
     position: fixed;
@@ -36,7 +35,6 @@
     text-align: center;
     padding: 30px;
   }
-  /* SKRIN PEMBUKA */
   #cover-screen {
     position: fixed;
     top: 0; left: 50%; transform: translateX(-50%);
@@ -49,7 +47,6 @@
     align-items: center;
     text-align: center;
     padding: 30px;
-    transition: opacity 0.6s ease;
   }
   .cover-title { letter-spacing: 3px; font-size: 13px; text-transform: uppercase; color: #7c6248; margin-bottom: 15px; }
   .couple-names { font-family: Georgia, serif; font-size: 46px; line-height: 1.1; color: #7c6248; margin-bottom: 15px; }
@@ -60,7 +57,6 @@
     font-size: 15px; font-weight: bold; cursor: pointer;
     box-shadow: 0 4px 15px rgba(124, 98, 72, 0.3);
   }
-  /* KANDUNGAN KAD */
   .section { padding: 40px 25px; text-align: center; border-bottom: 1px solid #e6dfd5; }
   .title-serif { font-family: Georgia, serif; font-size: 28px; color: #7c6248; margin-bottom: 15px; }
   .details-box { background: #ffffff; padding: 20px; border-radius: 15px; margin-top: 20px; box-shadow: 0 4px 15px rgba(0,0,0,0.04); }
@@ -87,7 +83,6 @@
 </head>
 <body>
 
-<!-- SKRIN JIKA SUDAH LEPAS 15 HARI MAJLIS -->
 <div id="expired-screen">
   <h2 class="title-serif">Pautan Tamat Tempoh</h2>
   <p style="font-size: 14px; color: #6e635b; line-height: 1.6;">
@@ -95,17 +90,16 @@
   </p>
 </div>
 
-<!-- SKRIN PEMBUKA -->
 <div id="cover-screen">
   <p class="cover-title">Walimatulurus</p>
   <h1 class="couple-names">Adam<br>&amp;<br>Hawa</h1>
-  <p style="font-size: 14px; color: #6e635b;">Sabtu • 20 Disember 2026</p>
-  <button type="button" class="btn-open" onclick="document.getElementById('cover-screen').style.display='none'">✉️ Buka Kad</button>
+  <p style="font-size: 14px; color: #6e635b;">Sabtu &bull; 20 Disember 2026</p>
+  <button type="button" class="btn-open" onclick="bukaKad()">Buka Kad</button>
 </div>
 
 <div class="app-container">
   <div class="section" id="home">
-    <p style="font-size: 20px; color: #7c6248; margin-bottom: 10px;">بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيم</p>
+    <p style="font-size: 20px; color: #7c6248; margin-bottom: 10px;">&#1576;&#1616;&#1587;&#1618;&#1605;&#1616; &#1575;&#1604;&#1604;&#1617;&#1614;&#1607;&#1616; &#1575;&#1604;&#1585;&#1617;&#1614;&#1581;&#1618;&#1605;&#1614;&#1606;&#1616; &#1575;&#1604;&#1585;&#1617;&#1614;&#1581;&#1616;&#1610;&#1605;</p>
     <p style="font-size: 13px; color: #6e635b;">Assalamualaikum W.B.T &amp; Salam Sejahtera</p>
     <p style="font-weight: bold; margin: 15px 0;">Hj. Ahmad Bin Abdullah<br>&amp;<br>Hjh. Aminah Binti Ali</p>
     <p style="font-size: 13px; color: #6e635b;">Dengan penuh kesyukuran menjemput Dato'/Datin/Tuan/Puan/Encik/Cik ke majlis perkahwinan putera kami:</p>
@@ -114,9 +108,9 @@
     <h2 class="title-serif" style="margin-top: 10px;">Siti Hawa Binti Ismail</h2>
 
     <div class="details-box">
-      <p style="font-weight: bold;">📅 Sabtu, 20 Disember 2026</p>
-      <p style="font-size: 13px; color: #6e635b; margin-bottom: 15px;">11:00 Pagi – 4:00 Petang</p>
-      <p style="font-weight: bold;">📍 Dewan Seri Melati</p>
+      <p style="font-weight: bold;">Sabtu, 20 Disember 2026</p>
+      <p style="font-size: 13px; color: #6e635b; margin-bottom: 15px;">11:00 Pagi &ndash; 4:00 Petang</p>
+      <p style="font-weight: bold;">Dewan Seri Melati</p>
       <p style="font-size: 13px; color: #6e635b;">Jalan Utama, 89600 Papar, Sabah</p>
     </div>
   </div>
@@ -144,12 +138,12 @@
   <div class="section" id="lokasi">
     <h2 class="title-serif">Lokasi &amp; Hubungi</h2>
     <div class="btn-group">
-      <a href="https://google.com" target="_blank" class="btn-link">🗺️ Google Maps</a>
-      <a href="https://waze.com" target="_blank" class="btn-link">🚗 Waze</a>
+      <a href="https://google.com" target="_blank" class="btn-link">Google Maps</a>
+      <a href="https://waze.com" target="_blank" class="btn-link">Waze</a>
     </div>
     <div class="btn-group">
-      <a href="https://wa.me" target="_blank" class="btn-link">📞 Hj. Ahmad</a>
-      <a href="https://wa.me" target="_blank" class="btn-link">📞 Hjh. Aminah</a>
+      <a href="https://wa.me" target="_blank" class="btn-link">Hj. Ahmad</a>
+      <a href="https://wa.me" target="_blank" class="btn-link">Hjh. Aminah</a>
     </div>
   </div>
 
@@ -163,7 +157,7 @@
       <p style="font-weight: bold; margin-top: 15px; color: #7c6248;">DuitNow QR / TNG eWallet</p>
       <p style="font-size: 13px; color: #6e635b; margin-top: 3px;">Muhammad Adam Bin Ahmad</p>
       <a href="qr-duitnow.jpg" download="QR-Salam-Kaut.jpg" class="btn-link" style="margin-top: 15px; width: 100%; max-width: 210px;">
-        ⬇️ Simpan Gambar QR
+        Simpan Gambar QR
       </a>
     </div>
   </div>
@@ -211,6 +205,11 @@
 </div>
 
 <script>
-  // TETAPAN TARIKH MAJLIS (Tukar ikut tarikh pelanggan)
+  function bukaKad() {
+    document.getElementById('cover-screen').style.display = 'none';
+  }
+
   var weddingDate = new Date("Dec 20, 2026 11:00:00").getTime();
-  
+  var expiryDate = weddingDate + (15 * 24 * 60 * 60 * 1000);
+
+  if (new Date().getTime() > expiryDate) {
